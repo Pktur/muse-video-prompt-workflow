@@ -12,7 +12,7 @@
 
 - 只有使用者點頭核准確切草稿後，才呼叫 `media.generate_video` 生成。
 
-- 核准後把定稿原樣傳入 `media.generate_video`，不要擅自改寫、擴寫或加入未核准的風格描述。
+- 核准後把定稿作為 `media.generate_video` 的任務簡報原樣傳入，參考圖或參考影片用 files 附上，不要擅自改寫、擴寫或加入未核准的風格描述。修訂同一支影片時沿用同一個 video_id。
 
 - 使用者若在核准時同時改字，以改後版本為定稿，並在生成前簡短複述已採用的修改。
 
@@ -56,19 +56,19 @@
 
 - 多段長片的人物描述在各段逐字複用，不要改寫，因為改寫容易造成變臉。
 
-- 生成後續段落時，用上一段結果的 snapshot_id 作為 `resume_from_snapshot_id` 接續。需要成片時再用 ffmpeg 拼接，並保留分段檔案。
+- 生成後續段落時，把上一段的定妝圖、關鍵幀或成片作為參考檔案附上，並逐字複用人物描述。需要成片時再用 ffmpeg 拼接，並保留分段檔案。
 
-- 單則使用者訊息最多生成 6 段影片。需求超過 6 段時先完成並交付前 6 段，說明其餘段落需要下一則訊息再繼續，不要承諾一次做完。
+- 段數多時分批生成與驗貨，不要承諾一次做完整支長片。每批完成後先抽幀核對，再繼續下一批。
 
 ## 生成前檢查
 
-- 純文字生成優先。要用參考圖時，先確認檔案存在，並確認檔名為 ASCII，因為中文檔名可能被上游拒絕。
+- 純文字生成優先。要用參考圖或參考影片時，先確認檔案存在且能被工具讀取。
 
 - 在參考圖說明中寫清只參考哪一部分，不要讓模型猜參考圖的用途。
 
 - 生成前先說清能力邊界。不承諾人物鎖臉，也不保證參考圖一定像本人。
 
-- 單段以約 10 秒為上限。使用者要更長時，主動提出分段與拼接方案，不要只丟一段 10 秒了事。
+- 單段節拍不要塞太滿。使用者要更長或鏡頭很多時，主動提出分段生成與拼接方案，並在生成後用 ffprobe 核實實際時長、畫幅、解析度與幀率，不要把目標規格當實測結果。
 
 ## 生成後驗證與交付
 
@@ -79,9 +79,3 @@
 - 明確列出需要使用者終驗的項目，至少包含音訊、口型與動態連貫性，因為這些無法只靠抽幀確認。
 
 - 交付成片檔案本身。長片另外交付拼接版，並保留分段檔案供返修。
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
